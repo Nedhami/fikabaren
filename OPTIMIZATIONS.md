@@ -26,3 +26,12 @@
 -   **PR:** https://github.com/Nedhami/fikabaren/pull/5
 -   **Before/after:** Före: max-age=0 / s-maxage=300 på både HTML och JS. Efter: HTML no-cache, assets max-age=31536000 immutable. Såg också content-encoding br (brotli).
 -   **Conclusion:** Caching funkar som den ska för en SPA på Render.
+
+## Rendering (PR #7)
+
+-   **Problem:** Bygget minifyade inte JS/CSS, det laddades massa Google Fonts (till och med två gånger), jQuery låg kvar fast vi knappt använde det, och FikaTracker hade en tung loop.
+-   **Action:** Slog på minify i Vite, minskade fonts till det vi faktiskt använder, tog bort jQuery och skrev om den lilla ready-grejen i vanlig JS, och sänkte fingerprint-loopen från 60000 till 1.
+-   **Why:** Mindre filer och mindre jobb i webbläsaren vid start.
+-   **PR:** https://github.com/Nedhami/fikabaren/pull/7
+-   **Before/after:** index.js ca 1.1 MB → ca 347 KB efter minify (Lighthouse fyller vi i när Anna mätt)
+-   **Conclusion:** Sidan ska nu ladda snabbare och kännas mindre tung från början.
