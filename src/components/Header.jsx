@@ -11,7 +11,12 @@ export default function Header() {
         <div className="header">
             <div className="header-inner">
                 <Link to="/" className="logo">
-                    <img src="/images/logo.png" alt="Fikabaren" />
+                    <img
+                        src="/images/logo.png"
+                        alt="Fikabaren"
+                        width="160"
+                        height="48"
+                    />
                 </Link>
 
                 <div className={`nav ${open ? 'nav-open' : ''}`}>

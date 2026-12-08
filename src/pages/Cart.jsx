@@ -34,6 +34,9 @@ export default function Cart() {
                                     src={product.image}
                                     className="cart-img"
                                     alt={product.name}
+                                    loading="lazy"
+                                    width="400"
+                                    height="300"
                                 />
                                 <p className="cart-name">{product.name}</p>
                                 <div className="qty">

@@ -13,6 +13,9 @@ export default function ProductCard({ product }) {
                     src={product.image}
                     alt={product.name}
                     className="card-img"
+                    loading="lazy"
+                    width="400"
+                    height="300"
                 />
             </Link>
             <div className="card-body">

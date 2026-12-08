@@ -35,19 +35,19 @@ export default function Contact() {
                         </div>
                     ) : (
                         <form className="form" onSubmit={handleSubmit}>
-                            <label htmlFor="name">Namn</label>
+                            <label htmlFor="name">Namn:</label>
                             <input
                                 id="name"
                                 value={form.name}
                                 onChange={update('name')}
                             />
-                            <label htmlFor="email">E-post</label>
+                            <label htmlFor="email">E-post:</label>
                             <input
                                 id="email"
                                 value={form.email}
                                 onChange={update('email')}
                             />
-                            <label htmlFor="subject">Ämne</label>
+                            <label htmlFor="subject">Ämne:</label>
                             <select
                                 id="subject"
                                 value={form.subject}
@@ -59,7 +59,7 @@ export default function Contact() {
                                 <option value="bokning">Boka lokalen</option>
                                 <option value="ovrigt">Övrigt</option>
                             </select>
-                            <label htmlFor="message">Meddelande</label>
+                            <label htmlFor="message">Meddelande:</label>
                             <textarea
                                 id="message"
                                 rows={6}

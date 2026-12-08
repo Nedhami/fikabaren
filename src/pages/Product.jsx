@@ -46,6 +46,9 @@ export default function Product() {
                     src={product.image}
                     className="product-img"
                     alt={product.name}
+                    loading="lazy"
+                    width="400"
+                    height="300"
                 />
                 <div className="product-info">
                     <h1 className="page-title">{product.name}</h1>

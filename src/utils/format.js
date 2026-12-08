@@ -1,20 +1,41 @@
-import moment from 'moment/min/moment-with-locales'
-import _ from 'lodash'
-
-moment.locale('sv')
+const weekdays = [
+    'söndag',
+    'måndag',
+    'tisdag',
+    'onsdag',
+    'torsdag',
+    'fredag',
+    'lördag'
+]
 
 export const formatPrice = (value) => `${value.toFixed(2).replace('.', ',')} kr`
 
-export const formatDate = (iso) => moment(iso).format('D MMMM YYYY')
+export const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString('sv-SE', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    })
 
-export const fromNow = (iso) => moment(iso).fromNow()
+export const fromNow = (iso) => {
+    const diffMs = Date.now() - new Date(iso).getTime()
+    const mins = Math.round(diffMs / 60000)
+    if (mins < 1) return 'nyss'
+    if (mins < 60) return `${mins} minuter sedan`
+    const hours = Math.round(mins / 60)
+    if (hours < 24) return `${hours} timmar sedan`
+    const days = Math.round(hours / 24)
+    return `${days} dagar sedan`
+}
 
-export const today = () => _.capitalize(moment().format('dddd'))
+export const today = () => weekdays[new Date().getDay()]
 
 export const isOpenNow = () => {
-  const now = moment()
-  const day = now.isoWeekday()
-  const open = moment().hour(day >= 6 ? 9 : 7).minute(0)
-  const close = moment().hour(day >= 6 ? 17 : 19).minute(0)
-  return now.isBetween(open, close)
+    const now = new Date()
+    const day = now.getDay() // 0=sön … 6=lör
+    const isWeekend = day === 0 || day === 6
+    const openHour = isWeekend ? 9 : 7
+    const closeHour = isWeekend ? 17 : 19
+    const minutes = now.getHours() * 60 + now.getMinutes()
+    return minutes >= openHour * 60 && minutes < closeHour * 60
 }

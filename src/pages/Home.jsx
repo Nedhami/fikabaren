@@ -56,6 +56,9 @@ export default function Home() {
                     src="/images/about/interior.png"
                     className="split-img"
                     alt="Interiören av Fikabaren"
+                    loading="lazy"
+                    width="800"
+                    height="600"
                 />
                 <div>
                     <h2>Ett vardagsrum för hela kvarteret</h2>
@@ -73,7 +76,14 @@ export default function Home() {
                 <h2>Från vårt Instagram</h2>
                 <div className="gallery">
                     {products.slice(0, 8).map((p) => (
-                        <img key={p.id} src={p.image} alt={p.name} />
+                        <img
+                            key={p.id}
+                            src={p.image}
+                            alt={p.name}
+                            loading="lazy"
+                            width="400"
+                            height="300"
+                        />
                     ))}
                 </div>
             </div>
