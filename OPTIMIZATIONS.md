@@ -35,3 +35,12 @@
 -   **PR:** https://github.com/Nedhami/fikabaren/pull/7
 -   **Before/after:** index.js ca 1.1 MB → ca 347 KB efter minify (Lighthouse fyller vi i när Anna mätt)
 -   **Conclusion:** Sidan ska nu ladda snabbare och kännas mindre tung från början.
+
+## CI (PR #9)
+
+-   **Problem:** Vi byggde och körde Lighthouse för hand. Inget kollade automatiskt om sajten fortfarande byggde.
+-   **Action:** La till en GitHub Action som kör npm ci och npm run build, och Lighthouse mot prod (start, kontakt, om oss). Den körs när vi pushar till main varje natt och när vi startar den manuellt. Rapporterna sparas sen som artifacts.
+-   **Why:** För då märker vi om bygget går sönder och vi får mätningar utan att sitta i Chrome varje gång.
+-   **PR:** https://github.com/Nedhami/fikabaren/pull/9
+-   **Before/after:** Första körningen failade på npm ci för att lockfilen saknade två paket. Det fixade vi i PR #10, och sen blev workflowen grön.
+-   **Conclusion:** Bygget och Lighthouse körs nu av sig själv på GitHub.
