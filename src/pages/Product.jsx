@@ -16,7 +16,7 @@ export default function Product() {
     if (!product) {
         return (
             <div className="page">
-                <div className="page-title">Produkten hittades inte</div>
+                <h1 className="page-title">Produkten hittades inte</h1>
                 <Link to="/meny">Tillbaka till menyn</Link>
             </div>
         )
@@ -51,7 +51,7 @@ export default function Product() {
                     height="300"
                 />
                 <div className="product-info">
-                    <div className="page-title">{product.name}</div>
+                    <h1 className="page-title">{product.name}</h1>
                     <div className="muted">
                         {categories[product.category]} · ★ {avg} (
                         {productReviews.length} omdömen)
@@ -65,18 +65,19 @@ export default function Product() {
                             Innehåller: {product.allergens.join(', ')}
                         </p>
                     )}
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-primary"
                         onClick={() => add(product.id)}
                     >
                         <Icon name="ShoppingBag" size={18} /> Lägg i varukorgen
-                    </div>
+                    </button>
                 </div>
             </div>
 
             {related.length > 0 && (
                 <div className="section">
-                    <h5>Du kanske också gillar</h5>
+                    <h2>Du kanske också gillar</h2>
                     <div className="grid">
                         {related.map((p) => (
                             <ProductCard key={p.id} product={p} />
@@ -86,7 +87,7 @@ export default function Product() {
             )}
 
             <div className="section">
-                <h5>Omdömen</h5>
+                <h2>Omdömen</h2>
                 <ReviewList reviews={productReviews.slice(0, 5)} />
             </div>
         </div>

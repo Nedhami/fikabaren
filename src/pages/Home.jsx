@@ -27,7 +27,7 @@ export default function Home() {
             <Hero />
 
             <div className="section intro">
-                <h3>Bakat med kärlek sedan 1998</h3>
+                <h2>Bakat med kärlek sedan 1998</h2>
                 <p className="lead">
                     Fikabaren är ett litet hantverksbageri mitt i stan. Vi bakar
                     på riktigt smör, mal vår egen kardemumma och brygger kaffe
@@ -36,7 +36,7 @@ export default function Home() {
             </div>
 
             <div className="section">
-                <h3>Veckans favoriter</h3>
+                <h2>Veckans favoriter</h2>
                 <p className="muted">
                     Utvalda av våra gäster baserat på {reviews.length}{' '}
                     recensioner.
@@ -55,13 +55,13 @@ export default function Home() {
                 <img
                     src="/images/about/interior.png"
                     className="split-img"
-                    alt="Fikabarens interiör"
+                    alt="Interiören av Fikabaren"
                     loading="lazy"
                     width="800"
                     height="600"
                 />
                 <div>
-                    <h3>Ett vardagsrum för hela kvarteret</h3>
+                    <h2>Ett vardagsrum för hela kvarteret</h2>
                     <p>
                         Hos oss får du gärna sitta kvar. Med 40 sittplatser,
                         gratis wifi och påtår på bryggkaffet har Fikabaren
@@ -73,7 +73,7 @@ export default function Home() {
             </div>
 
             <div className="section">
-                <h3>Från vårt Instagram</h3>
+                <h2>Från vårt Instagram</h2>
                 <div className="gallery">
                     {products.slice(0, 8).map((p) => (
                         <img
@@ -89,7 +89,7 @@ export default function Home() {
             </div>
 
             <div className="section">
-                <h3>Det här säger våra gäster</h3>
+                <h2>Det här säger våra gäster</h2>
                 <ReviewList reviews={shownReviews} />
             </div>
 

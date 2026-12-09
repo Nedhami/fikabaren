@@ -1,24 +1,23 @@
 import { useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import Icon from './Icon'
 
 export default function Header() {
     const [open, setOpen] = useState(false)
     const { count } = useCart()
-    const navigate = useNavigate()
 
     return (
         <div className="header">
             <div className="header-inner">
-                <div className="logo" onClick={() => navigate('/')}>
+                <Link to="/" className="logo">
                     <img
                         src="/images/logo.png"
                         alt="Fikabaren"
                         width="160"
                         height="48"
                     />
-                </div>
+                </Link>
 
                 <div className={`nav ${open ? 'nav-open' : ''}`}>
                     <NavLink to="/" end onClick={() => setOpen(false)}>
@@ -36,7 +35,11 @@ export default function Header() {
                 </div>
 
                 <div className="header-actions">
-                    <Link to="/varukorg" className="cart-link">
+                    <Link
+                        to="/varukorg"
+                        className="cart-link"
+                        aria-label="Varukorg"
+                    >
                         <Icon name="ShoppingBag" size={22} />
                         {count > 0 && (
                             <span className="cart-count">{count}</span>
@@ -45,6 +48,8 @@ export default function Header() {
                     <button
                         className="menu-toggle"
                         onClick={() => setOpen(!open)}
+                        aria-label="Meny"
+                        aria-expanded={open}
                     >
                         <Icon name={open ? 'X' : 'Menu'} size={24} />
                     </button>

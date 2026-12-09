@@ -25,11 +25,11 @@ const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
 export default function About() {
     return (
         <div className="page">
-            <div className="page-title">Om Fikabaren</div>
+            <h1 className="page-title">Om Fikabaren</h1>
             <img
                 src="/images/about/interior.png"
                 className="about-hero"
-                alt="Fikabarens interiör"
+                alt="Interiören av Fikabaren"
                 loading="lazy"
                 width="800"
                 height="600"
@@ -49,10 +49,11 @@ export default function About() {
                 </p>
             </div>
 
-            <h3>Fikabaren i siffror</h3>
+            <h2>Fikabaren i siffror</h2>
             <div className="charts">
                 <div className="chart">
                     <Bar
+                        aria-label="Bakade kanelbullar (tusental) 2019-2025: 42, 38, 51, 64, 71, 80, 92"
                         data={{
                             labels: years,
                             datasets: [
@@ -67,6 +68,7 @@ export default function About() {
                 </div>
                 <div className="chart">
                     <Line
+                        aria-label="Koppar kaffe per dag, 2019-2025: 180, 120, 210, 260, 300, 320, 355"
                         data={{
                             labels: years,
                             datasets: [
@@ -81,7 +83,7 @@ export default function About() {
                 </div>
             </div>
 
-            <h3>Vi som jobbar här</h3>
+            <h2>Vi som jobbar här</h2>
             <div className="team">
                 {team.map((m) => (
                     <div key={m.name} className="team-member">
@@ -92,8 +94,8 @@ export default function About() {
                             width="400"
                             height="300"
                         />
-                        <div className="team-name">{m.name}</div>
-                        <div className="muted">{m.role}</div>
+                        <p className="team-name">{m.name}</p>
+                        <p className="muted">{m.role}</p>
                     </div>
                 ))}
             </div>

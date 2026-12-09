@@ -8,27 +8,28 @@ export default function ProductCard({ product }) {
 
     return (
         <div className="card">
-            <Link to={`/meny/${product.id}`}>
+            <Link to={`/meny/${product.id}`} className="card-media">
                 <img
                     src={product.image}
-                    className="card-img"
                     alt={product.name}
+                    className="card-img"
                     loading="lazy"
                     width="400"
                     height="300"
                 />
             </Link>
             <div className="card-body">
-                <div className="card-title">{product.name}</div>
+                <h3 className="card-title">{product.name}</h3>
                 <p className="card-desc">{product.description}</p>
                 <div className="card-footer">
                     <span className="price">{formatPrice(product.price)}</span>
-                    <div
+                    <button
                         className="btn btn-icon"
                         onClick={() => add(product.id)}
+                        aria-label={`Lägg till ${product.name} i varukorg`}
                     >
                         <Icon name="Plus" size={18} />
-                    </div>
+                    </button>
                 </div>
                 <Link to={`/meny/${product.id}`} className="read-more">
                     Läs mer

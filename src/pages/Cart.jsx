@@ -11,7 +11,7 @@ export default function Cart() {
     if (ordered) {
         return (
             <div className="page">
-                <div className="page-title">Tack för din beställning!</div>
+                <h1 className="page-title">Tack för din beställning!</h1>
                 <p>Din fika är redo att hämtas i kassan om ca 10 minuter.</p>
                 <Link to="/">Till startsidan</Link>
             </div>
@@ -20,7 +20,7 @@ export default function Cart() {
 
     return (
         <div className="page">
-            <div className="page-title">Varukorg</div>
+            <h1 className="page-title">Varukorg</h1>
             {items.length === 0 ? (
                 <p>
                     Varukorgen är tom. <Link to="/meny">Till menyn</Link>
@@ -38,31 +38,37 @@ export default function Cart() {
                                     width="400"
                                     height="300"
                                 />
-                                <div className="cart-name">{product.name}</div>
+                                <p className="cart-name">{product.name}</p>
                                 <div className="qty">
-                                    <div
+                                    <button
+                                        type="button"
                                         className="btn btn-icon"
+                                        aria-label={`Minska antal ${product.name}`}
                                         onClick={() => setQty(id, qty - 1)}
                                     >
                                         <Icon name="Minus" size={16} />
-                                    </div>
+                                    </button>
                                     <span>{qty}</span>
-                                    <div
+                                    <button
+                                        type="button"
                                         className="btn btn-icon"
+                                        aria-label={`Öka antal ${product.name}`}
                                         onClick={() => setQty(id, qty + 1)}
                                     >
                                         <Icon name="Plus" size={16} />
-                                    </div>
+                                    </button>
                                 </div>
                                 <div className="price">
                                     {formatPrice(qty * product.price)}
                                 </div>
-                                <div
+                                <button
+                                    type="button"
                                     className="remove"
+                                    aria-label={`Ta bort ${product.name}`}
                                     onClick={() => remove(id)}
                                 >
                                     <Icon name="Trash2" size={18} />
-                                </div>
+                                </button>
                             </div>
                         ))}
                     </div>
@@ -70,15 +76,17 @@ export default function Cart() {
                         Totalt:{' '}
                         <span className="price big">{formatPrice(total)}</span>
                     </div>
-                    <div
+                    <button
+                        type="button"
                         className="btn btn-primary"
+                        aria-label="Beställ för upphämtning"
                         onClick={() => {
                             clear()
                             setOrdered(true)
                         }}
                     >
                         Beställ för upphämtning
-                    </div>
+                    </button>
                 </>
             )}
         </div>

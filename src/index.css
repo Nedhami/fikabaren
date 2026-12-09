@@ -4,17 +4,26 @@
     --cream: #f8f1e7;
     --beige: #efe3d0;
     --text: #4a3b30;
-    --muted: #b4a594;
+    --muted: #7a6556;
     --accent: #e8a87c;
     --white: #fffdf9;
+    --open: #c6e6bc;
+    --closed: #f3c7c2;
 }
 
 * {
     box-sizing: border-box;
 }
 
-*:focus {
-    outline: none;
+*:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 2px;
+    border-radius: 4px;
+    transition: outline 0.2s ease-in-out;
+}
+
+.footer :focus-visible {
+    outline-color: var(--beige);
 }
 
 html,
@@ -24,7 +33,7 @@ body {
 }
 
 body {
-    font-family: 'Lato', sans-serif;
+    font-family: 'Lato', 'Open Sans', sans-serif;
     background: var(--cream);
     color: var(--text);
     line-height: 1.6;
@@ -32,13 +41,21 @@ body {
 }
 
 a {
-    color: var(--brown-light);
+    color: var(--brown);
     text-decoration: none;
 }
 
+a:not(.btn):not(.logo):not(.cart-link):not(.card-media):hover {
+    outline: 1px solid var(--brown);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.footer a:hover {
+    outline-color: var(--beige);
+}
+
 h3,
-h4,
-h5,
 .page-title,
 .card-title,
 .footer-title {
@@ -49,16 +66,6 @@ h5,
 h3 {
     font-size: 2rem;
     margin: 0 0 0.5rem;
-}
-
-h4 {
-    font-size: 1.5rem;
-    margin: 2rem 0 1rem;
-}
-
-h5 {
-    font-size: 1.6rem;
-    margin: 2rem 0 1rem;
 }
 
 .muted {
@@ -130,7 +137,7 @@ h5 {
     top: -8px;
     right: -10px;
     background: var(--accent);
-    color: white;
+    color: var(--text);
     font-size: 0.7rem;
     border-radius: 999px;
     padding: 0 6px;
@@ -147,7 +154,7 @@ h5 {
 /* ---------- Promo ---------- */
 .promo {
     background: var(--accent);
-    color: white;
+    color: var(--text);
     text-align: center;
     padding: 0.9rem 2.5rem;
     font-size: 0.95rem;
@@ -159,6 +166,10 @@ h5 {
     right: 1rem;
     top: 0.8rem;
     cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 1.1rem;
 }
 
 /* ---------- Hero ---------- */
@@ -167,7 +178,7 @@ h5 {
     background-size: cover;
     background-position: center;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     text-align: center;
 }
@@ -179,7 +190,7 @@ h5 {
 
 .hero-title {
     font-family: 'Pacifico', cursive;
-    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-size: clamp(2.5rem, 7vw, 4rem);
     color: var(--white);
     line-height: 1.2;
 }
@@ -203,19 +214,23 @@ h5 {
     transition: transform 0.15s;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
     transform: translateY(-2px);
+    outline: 1px solid var(--brown);
+    outline-offset: 0;
+    border-radius: 999px;
 }
 
 .btn-primary {
     background: var(--accent);
-    color: white;
+    color: var(--text);
 }
 
 .btn-small {
     padding: 0.4rem 1.2rem;
-    background: var(--brown-light);
-    color: white;
+    background: var(--brown);
+    color: var(--cream);
 }
 
 .btn-icon {
@@ -280,9 +295,33 @@ h5 {
 
 .card-img {
     width: 100%;
+    display: block;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 16px 16px 0 0;
+}
+
+.card-media {
+    display: block;
+    position: relative;
+    line-height: 0;
+}
+
+.card-media:hover,
+.card-media:focus-visible {
+    outline: none;
+}
+
+.card-media:hover::after,
+.card-media:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 3px solid var(--brown);
+    border-radius: 16px 16px 0 0;
+    box-sizing: border-box;
+    pointer-events: none;
 }
 
 .card-body {
@@ -314,7 +353,7 @@ h5 {
 
 .price {
     font-weight: 700;
-    color: var(--brown-light);
+    color: var(--brown);
 }
 
 .price.big {
@@ -334,6 +373,7 @@ h5 {
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 16px;
 }
 
 .gallery {
@@ -344,9 +384,11 @@ h5 {
 
 .gallery img {
     width: 100%;
+    display: block;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 /* ---------- Reviews ---------- */
@@ -367,6 +409,7 @@ h5 {
     margin: 0.75rem 0;
     display: -webkit-box;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -385,7 +428,7 @@ h5 {
     margin-bottom: 4rem;
 }
 
-.newsletter h4 {
+.newsletter h2 {
     margin-top: 0;
 }
 
@@ -393,6 +436,7 @@ h5 {
     display: flex;
     gap: 0.75rem;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
 }
 
@@ -408,8 +452,15 @@ textarea {
     min-width: 260px;
 }
 
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline-offset: 0;
+    border-radius: 10px;
+}
+
 ::placeholder {
-    color: #d3c6b6;
+    color: var(--muted);
 }
 
 /* ---------- Menu ---------- */
@@ -417,6 +468,7 @@ textarea {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
+    align-items: center;
     margin: 1.5rem 0 1rem;
 }
 
@@ -433,15 +485,24 @@ textarea {
 .chip {
     padding: 0.4rem 1rem;
     border-radius: 999px;
+    border: 1px solid var(--muted);
     background: var(--white);
     color: var(--muted);
     cursor: pointer;
     font-size: 0.9rem;
 }
 
+.chip:hover,
+.chip:focus-visible {
+    border-color: var(--brown);
+    color: var(--brown);
+    border: 1.5px solid var(--muted);
+}
+
 .chip-active {
-    background: var(--brown-light);
-    color: var(--white);
+    background: var(--brown);
+    color: var(--cream);
+    border-color: var(--brown);
 }
 
 /* ---------- Product ---------- */
@@ -464,6 +525,7 @@ textarea {
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 16px;
 }
 
 .product-desc {
@@ -511,8 +573,9 @@ textarea {
 .team-member img {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    border-radius: 50%;
 }
 
 .team-member {
@@ -546,7 +609,7 @@ textarea {
 
 .success {
     background: #e3f1df;
-    color: #8fb886;
+    color: var(--text);
     padding: 1rem 1.5rem;
     border-radius: 10px;
 }
@@ -577,10 +640,11 @@ textarea {
 }
 
 .cart-img {
-    width: 100%;
+    width: 80px;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    border-radius: 8px;
 }
 
 .cart-name {
@@ -606,18 +670,18 @@ textarea {
 /* ---------- Footer ---------- */
 .footer {
     background: var(--brown);
-    color: var(--white);
+    color: var(--cream);
     padding: 3rem 1.5rem 1.5rem;
     margin-top: 4rem;
 }
 
 .footer .muted,
 .footer a {
-    color: #9c7a62;
+    color: var(--cream);
 }
 
 .footer-title {
-    color: var(--white);
+    color: var(--cream);
     font-size: 1.2rem;
     margin-bottom: 0.5rem;
 }
@@ -636,16 +700,16 @@ textarea {
 }
 
 .open {
-    color: #8fb886;
+    color: var(--open);
 }
 
 .closed {
-    color: #d98880;
+    color: var(--closed);
 }
 
 .copyright {
     text-align: center;
-    color: #9c7a62;
+    color: var(--cream);
     font-size: 0.8rem;
     margin-top: 2rem;
 }
