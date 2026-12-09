@@ -51,5 +51,5 @@
 - **Action:** En h1 per sida, sedan h2 och h3. Riktiga knappar och länkar i stället för divar. Etiketter och alt-texter på bilder. Synlig fokusring så man kan navigera med tab. Bättre kontrast.
 - **Why:** Då går sidan att tabba igenom, och det går att höra vad knappar, länkar och bilder är.
 - **PR:** https://github.com/Nedhami/fikabaren/pull/13
-- **Before/after:** Baseline, Accessibility median: startsida 42, om oss 50, kontakt 37 (reports/baseline.md).
-- **Conclusion:** Strukturen är på plats. Siffran efteråt saknas tills nästa Lighthouse-körning. Detta gör jag när koden är publicerad och jag kan köra testerna igen.
+- **Before/after:** Baseline, Accessibility median: startsida 42, om oss 50, kontakt 37 (reports/baseline.md). After skriver jag till när jag kan testa så att kriterierna uppfylls.
+- **Conclusion:** Strukturen är på plats. Siffrorna saknas tills nästa Lighthouse-körning. Detta gör jag när koden är publicerad och jag kan köra testerna igen.
