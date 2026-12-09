@@ -45,7 +45,7 @@
 - **Before/after:** Första körningen failade på npm ci för att lockfilen saknade två paket. Det fixade vi i PR #10, och sen blev workflowen grön.
 - **Conclusion:** Bygget och Lighthouse körs nu av sig själv på GitHub.
 
-## Tillgänglighet
+## Accessibility (PR #13)
 
 - **Problem:** Sidan var väldigt svår att använda med tangentbord och skärmläsare. Rubrikerna var röriga, flera knappar var divar, formulär saknade etiketter, svårt att se vart fokus var och kontrasterna var inte tillräckligt bra.
 - **Action:** En h1 per sida, sedan h2 och h3. Riktiga knappar och länkar i stället för divar. Etiketter och alt-texter på bilder. Synlig fokusring så man kan navigera med tab. Bättre kontrast.
