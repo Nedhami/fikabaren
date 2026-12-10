@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0
+
+Slutversionen som körs på produktion.
+
+- Tillgänglighet: rubriker, riktiga knappar och länkar, etiketter, alt-texter, synlig fokus och bättre kontrast
+- Startsidan: laddar inte längre hela recensionsfilen, och hero-bilden är en vanlig bild
+
 ## v0.3.0
 
 Jobbat på tillgängligheten, både i jsx filerna men mycket i CSS.
