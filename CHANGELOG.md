@@ -1,6 +1,6 @@
 # Changelog
 
-## Ej släppt
+## v0.3.0
 
 Jobbat på tillgängligheten, både i jsx filerna men mycket i CSS.
 
