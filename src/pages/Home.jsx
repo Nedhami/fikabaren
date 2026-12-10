@@ -1,26 +1,36 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
 import ReviewList from '../components/ReviewList'
 import Newsletter from '../components/Newsletter'
 import products from '../data/products'
-import reviews from '../data/reviews.json'
-import { scoreProducts, latestReviews } from '../utils/recommendations'
+
+const homeReviews = [
+    {
+        id: 1,
+        author: 'Johan R.',
+        rating: 5,
+        date: '2024-09-20T16:43:23.457Z',
+        text: 'Fantastisk kanelbulle och riktigt gott kaffe.',
+    },
+    {
+        id: 2,
+        author: 'Sara T.',
+        rating: 4,
+        date: '2025-03-27T04:16:59.559Z',
+        text: 'Mysigt ställe, bullarna var färska.',
+    },
+    {
+        id: 3,
+        author: 'Leo E.',
+        rating: 5,
+        date: '2023-06-30T12:25:55.313Z',
+        text: 'Bästa fiket i kvarteret.',
+    },
+]
 
 export default function Home() {
-    const [shownReviews, setShownReviews] = useState([])
-
-    // Räknas om vid varje rendering
-    const favorites = scoreProducts(products, reviews).slice(0, 6)
-
-    useEffect(() => {
-        const t = setTimeout(
-            () => setShownReviews(latestReviews(reviews, 3)),
-            900
-        )
-        return () => clearTimeout(t)
-    }, [])
+    const favorites = products.filter((p) => p.popular).slice(0, 6)
 
     return (
         <div>
@@ -38,8 +48,7 @@ export default function Home() {
             <div className="section">
                 <h2>Veckans favoriter</h2>
                 <p className="muted">
-                    Utvalda av våra gäster baserat på {reviews.length}{' '}
-                    recensioner.
+                    Utvalda av våra gäster.
                 </p>
                 <div className="grid">
                     {favorites.map((p) => (
@@ -90,7 +99,7 @@ export default function Home() {
 
             <div className="section">
                 <h2>Det här säger våra gäster</h2>
-                <ReviewList reviews={shownReviews} />
+                <ReviewList reviews={homeReviews} />
             </div>
 
             <div className="section">
