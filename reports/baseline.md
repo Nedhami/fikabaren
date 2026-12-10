@@ -18,6 +18,8 @@ Varm cache: båda urkryssade.
 - TBT: 190 ms, 380 ms, 220 ms, 230 ms, 220 ms (220 ms)
 - CLS: 0.085, 0.085, 0.085, 0.085, 0.085 (0.085)
 
+- Network: TTFB 403 ms, 28 requests, 4.4 MB överfört, JS 803 kB
+
 ### Startsida, varm cache
 
 - Performance: 90, 89, 89, 90, 90 (90)
@@ -25,6 +27,8 @@ Varm cache: båda urkryssade.
 - LCP: 0.8 s, 0.8 s, 0.9 s, 1.3 s, 0.9 s (0.9 s)
 - TBT: 350 ms, 380 ms, 380 ms, 330 ms, 360 ms (360 ms)
 - CLS: 0.085, 0.085, 0.085, 0.085, 0.085 (0.085)
+
+- Network: TTFB 53 ms, 28 requests, 6.1 kB överfört, JS 0.6 kB
 
 ### Om oss, kall cache
 
@@ -34,6 +38,8 @@ Varm cache: båda urkryssade.
 - TBT: 10 ms, 20 ms, 20 ms, 20 ms, 20 ms (20 ms)
 - CLS: 0.177, 0.187, 0.177, 0.177, 0.176 (0.177)
 
+- Network: TTFB 277 ms, 18 requests, 4.1 MB överfört, JS 802 kB
+
 ### Om oss, varm cache
 
 - Performance: 53, 60, 52, 59, 60 (59)
@@ -41,6 +47,8 @@ Varm cache: båda urkryssade.
 - LCP: 8.7 s, 7.6 s, 7.8 s, 9.0 s, 8.5 s (8.5 s)
 - TBT: 10 ms, 20 ms, 10 ms, 10 ms, 20 ms (10 ms)
 - CLS: 0.177, 0.085, 0.187, 0.085, 0.085 (0.085)
+
+- Network: TTFB 34 ms, 18 requests, 3.5 kB överfört, JS 0.6 kB
 
 ### Kontakt, kall cache
 
@@ -50,6 +58,8 @@ Varm cache: båda urkryssade.
 - TBT: 10 ms, 20 ms, 20 ms, 20 ms, 20 ms (20 ms)
 - CLS: 0.085, 0.085, 0.085, 0.085, 0.085 (0.085)
 
+- Network: TTFB 56 ms, 31 requests, 1.4 MB överfört, JS 1250 kB
+
 ### Kontakt, varm cache
 
 - Performance: 60, 60, 60, 60, 60 (60)
@@ -57,3 +67,5 @@ Varm cache: båda urkryssade.
 - LCP: 7.5 s, 7.1 s, 7.4 s, 7.4 s, 7.5 s (7.4 s)
 - TBT: 10 ms, 10 ms, 20 ms, 20 ms, 20 ms (20 ms)
 - CLS: 0.085, 0.085, 0.085, 0.085, 0.085 (0.085)
+
+- Network: TTFB 46 ms, 31 requests, 2.9 kB överfört, JS 0.6 kB
